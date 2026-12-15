@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Text } from 'react-native';
 import { PaywallSheet } from '@/kit/Paywall';
 import { usePremium } from '@/kit/premium';
+import { spoken } from '@/kit/spoken';
 import { Card, Chip, EmptyState, Field, H1, Muted, ProgressBar, Row, Screen, Section, Stack, Strong } from '@/kit/ui';
 import { CHECKLIST, completeness, FREE_ENTRIES, KINDS, kindOf, type Kind } from '@/domain/vault';
 import { useVault } from '@/state/vault';
@@ -40,7 +41,7 @@ export default function VaultHome() {
       {v.entries.length === 0 ? <EmptyState icon="lock-closed-outline" title="An empty vault" body="Start with an emergency contact and the GP. Five minutes now saves a lot of panic later." /> : null}
       <Stack gap={8}>
         {list.map((e) => (
-          <Card key={e.id} onPress={() => router.push(`/entry?id=${e.id}`)} testID={`entry-${e.title}`} accessibilityLabel={`${kindOf(e.kind).label}: ${e.title}`}>
+          <Card key={e.id} onPress={() => router.push(`/entry?id=${e.id}`)} testID={`entry-${e.title}`} accessibilityLabel={spoken(e.title, `${kindOf(e.kind).label}${e.emergency ? ' · on the emergency map' : ''}`)}>
             <Row gap={10}>
               <Text style={{ fontSize: 24 }}>{kindOf(e.kind).emoji}</Text>
               <Stack gap={2} style={{ flex: 1 }}>
