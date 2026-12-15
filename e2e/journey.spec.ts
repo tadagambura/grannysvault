@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 async function open(page: Page) {
   await page.goto('/');
   await expect(page.getByTestId('intro')).toBeVisible();
-  for (let i = 0; i < 3; i++) await page.getByTestId('intro-next').click();
+  await page.getByTestId('intro-start').click();
   await expect(page.getByTestId('lock')).toBeVisible();
   await expect(page.getByText(/Web test preview/)).toBeVisible();
   await page.getByTestId('unlock').click();
