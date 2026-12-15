@@ -1,6 +1,7 @@
 // Locks the whole vault behind Face ID / fingerprint, falling back to the phone's passcode.
 // Re-locks after RELOCK_MS in the background. Refuses to open on a phone with no screen lock,
 // because then nothing protects the vault.
+import { unlockLabel } from '@/domain/lockWords';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState, Platform, Text, View } from 'react-native';
@@ -33,7 +34,7 @@ export function LockGate({ children }: { children: ReactNode }) {
         setLocked(false);
         return;
       }
-      setMsg("Granny's Vault opens on your phone, where Face ID or your passcode protects it.");
+      setMsg("Granny's Vault opens on your phone, where your own phone lock protects it.");
       return;
     }
     const level = await LocalAuthentication.getEnrolledLevelAsync();
@@ -56,7 +57,7 @@ export function LockGate({ children }: { children: ReactNode }) {
         <Display center>Locked</Display>
         <Body center>Granny peers over her glasses. Prove it's you.</Body>
       </View>
-      <Button title={native ? 'Unlock with Face ID or passcode' : TEST_MODE ? 'Unlock (web test preview)' : 'Unlock'} icon="lock-open-outline" onPress={unlock} testID="unlock" />
+      <Button title={native ? unlockLabel : TEST_MODE ? 'Unlock (web test preview)' : 'Unlock'} icon="lock-open-outline" onPress={unlock} testID="unlock" />
       {!native && TEST_MODE ? <Note tone="warning">Web test preview: there is no biometric lock in a browser and nothing is saved securely. Never put real details in here.</Note> : null}
       {msg ? <Note tone="warning">{msg}</Note> : null}
       <Muted center color={c.textMuted}>{`Locks again ${RELOCK_MS / 60000} minute after you leave the app.`}</Muted>

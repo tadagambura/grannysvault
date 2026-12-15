@@ -16,13 +16,15 @@
     },
     "android": {
       "package": "com.kaoticchainz.grannysvault",
+      "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#8E2A44",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1
     },
     "web": {
       "output": "single",
@@ -38,11 +40,11 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FBF6F1",
+          "backgroundColor": "#151412",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120,
           "dark": {
-            "backgroundColor": "#0E1310"
+            "backgroundColor": "#151412"
           }
         }
       ],
