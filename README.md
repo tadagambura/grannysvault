@@ -41,7 +41,7 @@ UK adults caring for parents, and anyone who wants their important information f
 | Model | Detail |
 |---|---|
 | Free | Up to 20 entries and the emergency info map, no ads in the vault |
-| Premium | £34.99/year (shown first) or £3.49/month: unlimited entries, family sharing as it launches, document photos, every learning card, every Arcade game in the app |
+| Premium | £34.99/year (shown first) or £3.49/month: unlimited entries, every learning card, every Arcade game in the app |
 | Arcade games | £0.99 each, kept forever, or every game in the app with Premium |
 | KC All Access | £25 once (every Arcade game in every KC app, kept forever) plus £7.99/month or £79.99/year (Premium in every KC app). Needs a free KC account. |
 | Ads | None inside the vault |

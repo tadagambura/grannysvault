@@ -1,3 +1,4 @@
+import { lockWays } from '@/domain/lockWords';
 import { KitSettings } from '@/kit/Settings';
 import { Card, ListRow, Section } from '@/kit/ui';
 import { deleteAllSecrets } from '@/state/secrets';
@@ -14,7 +15,7 @@ export default function Settings() {
     >
       <Section title="Security">
         <Card>
-          <ListRow icon="finger-print-outline" title="Locked with Face ID, fingerprint or passcode" subtitle="It locks again a minute after you leave the app." />
+          <ListRow icon="finger-print-outline" title={`Locked with ${lockWays}`} subtitle="It locks again a minute after you leave the app." />
           <ListRow icon="hardware-chip-outline" title="Secrets stay in your phone's secure chip" subtitle="Passwords, numbers and medical notes are never uploaded or exported." />
           <ListRow icon="information-circle-outline" title="Not a will or legal document" subtitle="The vault helps people find things. It doesn't replace a will or power of attorney." />
         </Card>
