@@ -27,10 +27,13 @@ export default function EntryScreen() {
 
   useEffect(() => {
     if (!existing) return;
-    readSecret(existing.id).then((secret) => {
-      setFields((f) => ({ ...f, ...secret }));
-      setLoaded(true);
-    });
+    readSecret(existing.id)
+      .then((secret) => {
+        setFields((f) => ({ ...f, ...secret }));
+        setLoaded(true);
+      })
+      // Save stays off, so an unread secret can't be overwritten with a blank one.
+      .catch(() => setErr("Couldn't read the secret details from your phone's secure storage. Close this and try again."));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [existing?.id]);
 
@@ -39,7 +42,13 @@ export default function EntryScreen() {
     if (e) return setErr(e);
     const { pub, secret } = splitFields(kind, fields);
     const eid = v.save({ id: existing?.id, kind, title: title.trim(), emergency, pub });
-    await saveSecret(eid, secret);
+    try {
+      await saveSecret(eid, secret);
+    } catch {
+      // Don't leave a new entry that looks saved but has lost its secret details.
+      if (!existing) v.remove(eid);
+      return setErr("Your phone's secure storage didn't save the secret details. Nothing was lost from this screen: please try again.");
+    }
     track('core_action_completed', { what: 'entry_saved', kind });
     if (kind === 'login' && !existing) celebrate({ scene: 'sticky', emoji: '🗒️', title: 'Safely stored', body: 'Granny scribbles it on a sticky note. Kaos snatches it and locks it in the vault.' });
     router.back();
